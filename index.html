@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Happy 19th Birthday 陈麒安 · #30 暖金星夜祝福</title>
+<style>
+  :root {
+    --sky-top: #050a1e;
+    --sky-mid: #0c1d4a;
+    --sky-bottom: #162e6e;
+    --warriors-blue: #1d428a;
+    --warriors-gold: #ffc72c;
+    --champagne-gold: #ffe58f;
+    --moon-white: #fffdf5;
+    --electric-blue: #60a5fa;
+    --card-bg: rgba(8, 18, 48, 0.72);
+    --card-border: rgba(255, 199, 44, 0.36);
+    --text-main: #fff8e7;
+    --text-muted: rgba(255, 240, 200, 0.76);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 25%, rgba(255, 199, 44, 0.10) 0%, rgba(29, 66, 138, 0.14) 35%, transparent 70%),
+                linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-bottom) 100%);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    user-select: none;
+  }
+
+  #sky-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: block;
+    cursor: crosshair;
+  }
+
+  /* 湾区大桥剪影前景 */
+  .bridge-horizon {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 140px;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .bridge-horizon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 -6px 24px rgba(255, 199, 44, 0.14));
+  }
+
+  .horizon-water-glow {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 52px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(5, 10, 30, 0) 0%, rgba(4, 9, 24, 0.85) 100%);
+  }
+
+  /* 主舞台容器 */
+  .stage-root {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px 88px;
+    pointer-events: none;
+  }
+
+  .act {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 16px 86px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.98);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+    pointer-events: none;
+  }
+
+  .act.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* 第一幕：请柬信封 */
+  .invite-card {
+    position: relative;
+    width: min(440px, 94vw);
+    padding: 36px 28px 32px;
+    border-radius: 24px;
+    background: linear-gradient(155deg, rgba(14, 29, 74, 0.88) 0%, rgba(7, 14, 38, 0.92) 100%);
+    border: 1.5px solid rgba(255, 199, 44, 0.45);
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.6),
+      inset 0 0 36px rgba(255, 199, 44, 0.08),
+      0 0 42px rgba(29, 66, 138, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    text-align: center;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+  }
+
+  .invite-card.opening {
+    transform: scale(1.06) translateY(-18px);
+    opacity: 0;
+  }
+
+  .invite-card::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 229, 143, 0.22);
+    pointer-events: none;
+  }
+
+  .edition-tag {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--champagne-gold);
+    opacity: 0.88;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  /* #30 金色火漆印章 */
+  .wax-seal {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fff1b8 0%, #ffc72c 42%, #c98a09 85%, #8a5b00 100%);
+    box-shadow:
+      0 8px 24px rgba(255, 199, 44, 0.38),
+      inset 0 2px 6px rgba(255, 255, 255, 0.65),
+      inset 0 -6px 12px rgba(90, 52, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: sealPulse 3s ease-in-out infinite;
+  }
+
+  .wax-seal::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(94, 57, 0, 0.48);
+  }
+
+  .wax-seal-num {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+    color: #3d2400;
+    letter-spacing: -0.03em;
+    text-shadow: 0 1px 0 rgba(255, 245, 200, 0.6);
+  }
+
+  .wax-seal-sub {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #4f2f00;
+    margin-top: 2px;
+  }
+
+  @keyframes sealPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(255, 199, 44, 0.36), inset 0 2px 6px rgba(255, 255, 255, 0.65); }
+    50% { transform: scale(1.04); box-shadow: 0 10px 32px rgba(255, 199, 44, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.75); }
+  }
+
+  .invite-to {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fffdf5 10%, #ffc72c 60%, #ffe58f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+  }
+
+  .invite-date {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .invite-hint {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(255, 245, 215, 0.84);
+    margin-bottom: 24px;
+  }
+
+  /* 通用按钮样式 */
+  .btn-gold {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    padding: 13px 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #1c1300;
+    background: linear-gradient(135deg, #ffe58f 0%, #ffc72c 55%, #f59e0b 100%);
+    box-shadow: 0 8px 24px rgba(255, 199, 44, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(255, 199, 44, 0.5);
+  }
+
+  .btn-gold:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .btn-ghost {
+    appearance: none;
+    cursor: pointer;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--champagne-gold);
+    background: rgba(15, 31, 78, 0.65);
+    border: 1px solid rgba(255, 199, 44, 0.36);
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(29, 66, 138, 0.78);
+    border-color: rgba(255, 199, 44, 0.65);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost:active {
+    transform: scale(0.97);
+  }
+
+  /* 第二幕：蓝金烛光蛋糕 */
+  .cake-stage {
+    width: min(620px, 96vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .mvp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--warriors-gold);
+    background: rgba(29, 66, 138, 0.55);
+    border: 1px solid rgba(255, 199, 44, 0.4);
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-family: Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.12;
+    background: linear-gradient(135deg, #fffdf5 10%, #ffe58f 48%, #ffc72c 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 4px 28px rgba(255, 199, 44, 0.25);
+    margin-bottom: 6px;
+  }
+
+  .hero-recipient {
+    font-size: clamp(16px, 3vw, 20px);
+    font-weight: 600;
+    color: #fff6df;
+    margin-bottom: 6px;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(13px, 2.4vw, 15px);
+    color: var(--text-muted);
+    max-width: 480px;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+
+  /* 蛋糕 SVG 与交互蜡烛容器 */
+  .cake-wrapper {
+    position: relative;
+    width: min(320px, 78vw);
+    height: 248px;
+    margin: 4px auto 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .cake-glow {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255, 199, 44, 0.34) 0%, rgba(29, 66, 138, 0.16) 55%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .cake-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
+  }
+
+  /* 蜡烛火苗动画与交互 */
+  .candle-group {
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+  }
+
+  .candle-flame-wrap {
+    transform-origin: center bottom;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .candle-group.blown .candle-flame-wrap {
+    opacity: 0;
+    transform: scale(0.2) translateY(6px);
+  }
+
+  .flame-outer {
+    animation: flickerOuter 1.3s ease-in-out infinite alternate;
+    transform-origin: center bottom;
+  }
+
+  .flame-inner {
+    animation: flickerInner 0.9s ease-in-out infinite alternate-reverse;
+    transform-origin: center bottom;
+  }
+
+  .candle-group:nth-child(2) .flame-outer { animation-delay: -0.3s; }
+  .candle-group:nth-child(3) .flame-outer { animation-delay: -0.7s; }
+  .candle-group:nth-child(4) .flame-outer { animation-delay: -0.15s; }
+  .candle-group:nth-child(5) .flame-outer { animation-delay: -0.55s; }
+
+  @keyframes flickerOuter {
+    0% { transform: scaleY(1) scaleX(1) rotate(-2deg); }
+    50% { transform: scaleY(1.09) scaleX(0.94) rotate(2.5deg); }
+    100% { transform: scaleY(0.95) scaleX(1.04) rotate(-1.5deg); }
+  }
+
+  @keyframes flickerInner {
+    0% { transform: scaleY(0.95) rotate(1.5deg); }
+    100% { transform: scaleY(1.08) rotate(-2deg); }
+  }
+
+  /* 熄灭青烟 */
+  .smoke-wisp {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .candle-group.blown .smoke-wisp {
+    animation: smokeRise 2.1s ease-out forwards;
+  }
+
+  @keyframes smokeRise {
+    0% { opacity: 0.75; transform: translate(0, 0) scale(0.7); }
+    40% { opacity: 0.45; transform: translate(4px, -16px) scale(1.1); }
+    100% { opacity: 0; transform: translate(-5px, -36px) scale(1.55); }
+  }
+
+  .cake-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .wish-status {
+    margin-top: 10px;
+    min-height: 22px;
+    font-size: 13px;
+    color: var(--champagne-gold);
+    opacity: 0.9;
+  }
+
+  /* 第三幕：祝福信卡片 */
+  .letter-card {
+    position: relative;
+    width: min(560px, 94vw);
+    max-height: min(74vh, 620px);
+    overflow-y: auto;
+    padding: 30px 28px 24px;
+    border-radius: 24px;
+    background: linear-gradient(160deg, rgba(11, 25, 65, 0.86) 0%, rgba(6, 13, 36, 0.92) 100%);
+    border: 1.5px solid rgba(255, 199, 44, 0.44);
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.65),
+      inset 0 0 36px rgba(255, 199, 44, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .letter-card::-webkit-scrollbar {
+    width: 6px;
+  }
+  .letter-card::-webkit-scrollbar-thumb {
+    background: rgba(255, 199, 44, 0.35);
+    border-radius: 999px;
+  }
+
+  .letter-motto {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--warriors-gold);
+    text-align: center;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .letter-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 199, 44, 0.22);
+    margin-bottom: 16px;
+  }
+
+  .letter-to {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--champagne-gold);
+  }
+
+  .letter-jersey-pill {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(29, 66, 138, 0.7);
+    border: 1px solid rgba(255, 199, 44, 0.45);
+    color: var(--warriors-gold);
+    flex-shrink: 0;
+  }
+
+  .letter-body {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255, 248, 231, 0.94);
+    text-align: left;
+  }
+
+  .letter-para {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: paraReveal 0.7s ease forwards;
+  }
+
+  @keyframes paraReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .letter-footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 199, 44, 0.18);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .letter-sign {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .letter-from {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--champagne-gold);
+  }
+
+  .letter-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    letter-spacing: 0.1em;
+  }
+
+  .letter-actions {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* 自由烟花提示条（收起信件时） */
+  .sky-hint-pill {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--champagne-gold);
+    background: rgba(8, 18, 48, 0.65);
+    border: 1px solid rgba(255, 199, 44, 0.3);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    white-space: nowrap;
+  }
+
+  .sky-hint-pill.visible {
+    opacity: 1;
+  }
+
+  /* 底部控制栏 */
+  .control-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(7, 15, 42, 0.78);
+    border: 1px solid rgba(255, 199, 44, 0.34);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    max-width: 96vw;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .control-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dock-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: rgba(29, 66, 138, 0.38);
+    color: #fff6dc;
+    cursor: pointer;
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .dock-btn:hover {
+    background: rgba(29, 66, 138, 0.75);
+    border-color: rgba(255, 199, 44, 0.45);
+  }
+
+  .dock-btn:active {
+    transform: scale(0.95);
+  }
+
+  .dock-btn.is-active {
+    background: rgba(255, 199, 44, 0.2);
+    border-color: rgba(255, 199, 44, 0.6);
+    color: var(--champagne-gold);
+  }
+
+  /* 定制弹窗 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(4, 8, 22, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-panel {
+    width: min(500px, 95vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px 22px 20px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #0d1d4a 0%, #07102b 100%);
+    border: 1.5px solid rgba(255, 199, 44, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--champagne-gold);
+  }
+
+  .modal-close {
+    appearance: none;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: grid;
+    place-items: center;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-field.full {
+    grid-column: 1 / -1;
+  }
+
+  .form-field label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 199, 44, 0.3);
+    background: rgba(5, 11, 30, 0.78);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    border-color: var(--warriors-gold);
+  }
+
+  .form-field textarea {
+    resize: vertical;
+    min-height: 108px;
+    line-height: 1.6;
+  }
+
+  .modal-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .modal-actions {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .bridge-horizon {
+      height: 95px;
+    }
+    .invite-card {
+      padding: 28px 20px 24px;
+    }
+    .cake-wrapper {
+      width: min(275px, 76vw);
+      height: 215px;
+    }
+    .letter-card {
+      padding: 24px 18px 18px;
+      max-height: 70vh;
+    }
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .control-dock {
+      padding: 7px 10px;
+      gap: 6px;
+    }
+    .dock-btn {
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+  <canvas id="sky-canvas" aria-label="暖金星夜烟花画布"></canvas>
+
+  <!-- 湾区大桥地平线剪影（呼应金州勇士队徽） -->
+  <div class="horizon-water-glow" aria-hidden="true"></div>
+  <div class="bridge-horizon" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bridgeTowerGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffc72c" stop-opacity="0.78" />
+          <stop offset="45%" stop-color="#1d428a" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#060d24" stop-opacity="0.98" />
+        </linearGradient>
+        <linearGradient id="cableGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffc72c" stop-opacity="0.18" />
+          <stop offset="25%" stop-color="#ffe58f" stop-opacity="0.68" />
+          <stop offset="50%" stop-color="#ffc72c" stop-opacity="0.4" />
+          <stop offset="75%" stop-color="#ffe58f" stop-opacity="0.68" />
+          <stop offset="100%" stop-color="#ffc72c" stop-opacity="0.18" />
+        </linearGradient>
+      </defs>
+      <!-- 远景城市天际线剪影 -->
+      <path d="M0 160 L0 128 L35 128 L35 112 L58 112 L58 126 L88 126 L88 102 L112 102 L112 128 L152 128 L152 118 L185 118 L185 132 L1260 132 L1260 112 L1290 112 L1290 126 L1328 126 L1328 96 L1356 96 L1356 124 L1392 124 L1392 114 L1420 114 L1420 128 L1440 128 L1440 160 Z" fill="#060d24" opacity="0.88" />
+      <!-- 主悬索缆绳 -->
+      <path d="M0 116 Q 190 114 360 28 Q 720 122 1080 28 Q 1250 114 1440 116" fill="none" stroke="url(#cableGrad)" stroke-width="2.2" />
+      <!-- 垂直吊索 -->
+      <g stroke="rgba(255, 229, 143, 0.25)" stroke-width="1">
+        <line x1="220" y1="88" x2="220" y2="118" />
+        <line x1="265" y1="71" x2="265" y2="118" />
+        <line x1="312" y1="51" x2="312" y2="118" />
+        <line x1="420" y1="52" x2="420" y2="118" />
+        <line x1="485" y1="72" x2="485" y2="118" />
+        <line x1="550" y1="86" x2="550" y2="118" />
+        <line x1="615" y1="95" x2="615" y2="118" />
+        <line x1="680" y1="99" x2="680" y2="118" />
+        <line x1="760" y1="99" x2="760" y2="118" />
+        <line x1="825" y1="95" x2="825" y2="118" />
+        <line x1="890" y1="86" x2="890" y2="118" />
+        <line x1="955" y1="72" x2="955" y2="118" />
+        <line x1="1020" y1="52" x2="1020" y2="118" />
+        <line x1="1128" y1="51" x2="1128" y2="118" />
+        <line x1="1175" y1="71" x2="1175" y2="118" />
+        <line x1="1220" y1="88" x2="1220" y2="118" />
+      </g>
+      <!-- 两座桥塔 -->
+      <g fill="url(#bridgeTowerGrad)">
+        <rect x="352" y="24" width="16" height="136" rx="2" />
+        <rect x="348" y="48" width="24" height="5" rx="1" />
+        <rect x="348" y="76" width="24" height="5" rx="1" />
+        <circle cx="360" cy="22" r="3" fill="#ffe58f" />
+
+        <rect x="1072" y="24" width="16" height="136" rx="2" />
+        <rect x="1068" y="48" width="24" height="5" rx="1" />
+        <rect x="1068" y="76" width="24" height="5" rx="1" />
+        <circle cx="1080" cy="22" r="3" fill="#ffe58f" />
+      </g>
+      <!-- 桥面与金色灯光点 -->
+      <rect x="0" y="116" width="1440" height="7" fill="#091538" />
+      <line x1="0" y1="117" x2="1440" y2="117" stroke="rgba(255, 199, 44, 0.52)" stroke-width="1.4" stroke-dasharray="3 18" />
+      <rect x="0" y="123" width="1440" height="37" fill="#050b1f" opacity="0.92" />
+    </svg>
+  </div>
+
+  <div id="sky-hint" class="sky-hint-pill">✨ 点击夜空任意位置放烟花 · 可随时在下方重开祝福信</div>
+
+  <main class="stage-root">
+    <!-- 第一幕：开场请柬 -->
+    <section id="act-invite" class="act active" aria-label="生日请柬">
+      <div id="invite-card" class="invite-card">
+        <div id="edition-tag" class="edition-tag">GOLDEN STATE · 19TH BIRTHDAY · #30</div>
+        <div class="wax-seal" aria-hidden="true">
+          <div class="wax-seal-num">30</div>
+          <div class="wax-seal-sub">CURRY</div>
+        </div>
+        <h1 id="invite-to" class="invite-to">致 陈麒安</h1>
+        <div id="invite-date" class="invite-date">2026.12.25 · 19 岁生日快乐</div>
+        <p id="invite-hint" class="invite-hint">
+          金州海湾的星光与烟花已为你就位，<br />
+          祝你 19 岁生日快乐，拆开这份属于你的 #30 限定惊喜吧。
+        </p>
+        <button id="btn-open-invite" class="btn-gold" type="button">
+          拆开 #30 专属惊喜 ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- 第二幕：蓝金烛光蛋糕 & 许愿吹蜡烛 -->
+    <section id="act-cake" class="act" aria-label="许愿吹蜡烛">
+      <div class="cake-stage">
+        <div id="mvp-badge" class="mvp-badge">HAPPY 19TH · MVP #30 · WARRIORS NIGHT</div>
+        <h1 class="hero-title">Happy Birthday</h1>
+        <div id="hero-recipient" class="hero-recipient">致 陈麒安</div>
+        <p id="hero-subtitle" class="hero-subtitle">麒安，19岁风华正茂！像库里一样百步穿杨，人生处处是绝杀！</p>
+
+        <div class="cake-wrapper">
+          <div class="cake-glow"></div>
+          <svg class="cake-svg" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b98310" />
+                <stop offset="30%" stop-color="#ffe58f" />
+                <stop offset="55%" stop-color="#ffc72c" />
+                <stop offset="100%" stop-color="#a87208" />
+              </linearGradient>
+              <linearGradient id="tierBlue" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#132d63" />
+                <stop offset="35%" stop-color="#1d428a" />
+                <stop offset="70%" stop-color="#2753a8" />
+                <stop offset="100%" stop-color="#102552" />
+              </linearGradient>
+              <linearGradient id="tierCream" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e9dec8" />
+                <stop offset="40%" stop-color="#fff8e8" />
+                <stop offset="75%" stop-color="#f7ebd2" />
+                <stop offset="100%" stop-color="#dfd0b4" />
+              </linearGradient>
+              <linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d49511" />
+                <stop offset="50%" stop-color="#ffe99f" />
+                <stop offset="100%" stop-color="#d49511" />
+              </linearGradient>
+              <linearGradient id="numGoldGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff7cc" />
+                <stop offset="45%" stop-color="#ffc72c" />
+                <stop offset="100%" stop-color="#c98406" />
+              </linearGradient>
+              <radialGradient id="flameGlow" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#ffc72c" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#ffc72c" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- 底座托盘 -->
+            <ellipse cx="160" cy="236" rx="126" ry="15" fill="url(#plateGrad)" />
+            <ellipse cx="160" cy="232" rx="116" ry="11" fill="#23376d" opacity="0.65" />
+
+            <!-- 底层蛋糕（勇士蓝金） -->
+            <path d="M56 184 L56 226 Q160 242 264 226 L264 184 Z" fill="url(#tierBlue)" />
+            <ellipse cx="160" cy="184" rx="104" ry="14" fill="#2753a8" />
+            <path d="M56 212 Q160 227 264 212 L264 218 Q160 233 56 218 Z" fill="url(#goldRibbon)" />
+            <!-- 底层奶油滴落 -->
+            <path d="M56 184 Q160 198 264 184 L264 195 Q250 206 238 194 Q224 209 210 196 Q192 208 178 195 Q160 212 142 195 Q125 209 110 195 Q94 207 80 194 Q68 205 56 194 Z" fill="url(#tierCream)" />
+
+            <!-- 中层蛋糕（象牙白 + 蓝金饰带 + 四冠星标） -->
+            <path d="M78 136 L78 180 Q160 193 242 180 L242 136 Z" fill="url(#tierCream)" />
+            <ellipse cx="160" cy="136" rx="82" ry="12" fill="#fffdf6" />
+            <path d="M78 164 Q160 176 242 164 L242 171 Q160 183 78 171 Z" fill="#1d428a" />
+            <path d="M78 169 Q160 181 242 169 L242 172 Q160 184 78 172 Z" fill="#ffc72c" />
+            <!-- 四冠星标 -->
+            <text x="160" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#d9960b" letter-spacing="4">★★★★</text>
+
+            <!-- 顶层蛋糕（勇士蓝 + #30 铭牌） -->
+            <path d="M102 96 L102 134 Q160 145 218 134 L218 96 Z" fill="url(#tierBlue)" />
+            <ellipse cx="160" cy="96" rx="58" ry="10" fill="#3263c2" />
+            <path d="M102 96 Q160 107 218 96 L218 104 Q160 116 102 104 Z" fill="#fff8e8" />
+            <!-- 金色 30 铭牌 -->
+            <rect x="142" y="110" width="36" height="20" rx="10" fill="#0d1b44" stroke="#ffc72c" stroke-width="1.5" />
+            <text x="160" y="124" text-anchor="middle" font-size="12" font-weight="900" fill="#ffc72c">30</text>
+
+            <!-- 19岁鎏金数字蜡烛 + 蓝金条纹蜡烛 -->
+            <g id="candles-layer">
+              <g class="candle-group" data-candle="0" transform="translate(114, 62)">
+                <circle class="candle-flame-wrap" cx="4" cy="-11" r="18" fill="url(#flameGlow)" />
+                <rect x="0" y="0" width="8" height="32" rx="2" fill="#ffe58f" />
+                <path d="M0 7 L8 12 L8 17 L0 12 Z M0 19 L8 24 L8 29 L0 24 Z" fill="#1d428a" />
+                <line x1="4" y1="-4" x2="4" y2="0" stroke="#3c2a1e" stroke-width="1.6" />
+                <g class="candle-flame-wrap">
+                  <path class="flame-outer" d="M4 -20 C9 -13, 9 -5, 4 -3 C-1 -5, -1 -13, 4 -20 Z" fill="#ff9f1c" />
+                  <path class="flame-inner" d="M4 -16 C7 -11, 7 -6, 4 -4 C1 -6, 1 -11, 4 -16 Z" fill="#fff9d6" />
+                </g>
+                <path class="smoke-wisp" d="M4 -4 Q8 -12 2 -20 Q-2 -27 5 -34" fill="none" stroke="rgba(220,235,255,0.65)" stroke-width="2" stroke-linecap="round" />
+              </g>
+
+              <g id="candle-digit-1" class="candle-group" data-candle="1" transform="translate(136, 52)">
+                <circle class="candle-flame-wrap" cx="12" cy="-9" r="20" fill="url(#flameGlow)" />
+                <line x1="12" y1="-2" x2="12" y2="7" stroke="#3c2a1e" stroke-width="1.8" />
+                <text id="candle-digit-1-text" x="12" y="38" text-anchor="middle" font-size="38" font-weight="900" font-family="Georgia, 'Times New Roman', serif" fill="url(#numGoldGrad)" stroke="#1d428a" stroke-width="2.2" paint-order="stroke">1</text>
+                <g class="candle-flame-wrap">
+                  <path class="flame-outer" d="M12 -19 C17.5 -12, 17.5 -3, 12 -1 C6.5 -3, 6.5 -12, 12 -19 Z" fill="#ff9f1c" />
+                  <path class="flame-inner" d="M12 -15 C15 -9, 15 -4, 12 -2 C9 -4, 9 -9, 12 -15 Z" fill="#fff9d6" />
+                </g>
+                <path class="smoke-wisp" d="M12 -2 Q17 -11 11 -20 Q7 -27 13 -34" fill="none" stroke="rgba(220,235,255,0.65)" stroke-width="2" stroke-linecap="round" />
+              </g>
+
+              <g id="candle-digit-2" class="candle-group" data-candle="2" transform="translate(168, 52)">
+                <circle class="candle-flame-wrap" cx="12" cy="-9" r="20" fill="url(#flameGlow)" />
+                <line x1="12" y1="-2" x2="12" y2="7" stroke="#3c2a1e" stroke-width="1.8" />
+                <text id="candle-digit-2-text" x="12" y="38" text-anchor="middle" font-size="38" font-weight="900" font-family="Georgia, 'Times New Roman', serif" fill="url(#numGoldGrad)" stroke="#1d428a" stroke-width="2.2" paint-order="stroke">9</text>
+                <g class="candle-flame-wrap">
+                  <path class="flame-outer" d="M12 -19 C17.5 -12, 17.5 -3, 12 -1 C6.5 -3, 6.5 -12, 12 -19 Z" fill="#ff9f1c" />
+                  <path class="flame-inner" d="M12 -15 C15 -9, 15 -4, 12 -2 C9 -4, 9 -9, 12 -15 Z" fill="#fff9d6" />
+                </g>
+                <path class="smoke-wisp" d="M12 -2 Q8 -11 14 -20 Q17 -27 11 -34" fill="none" stroke="rgba(220,235,255,0.65)" stroke-width="2" stroke-linecap="round" />
+              </g>
+
+              <g class="candle-group" data-candle="3" transform="translate(198, 62)">
+                <circle class="candle-flame-wrap" cx="4" cy="-11" r="18" fill="url(#flameGlow)" />
+                <rect x="0" y="0" width="8" height="32" rx="2" fill="#ffe58f" />
+                <path d="M0 7 L8 12 L8 17 L0 12 Z M0 19 L8 24 L8 29 L0 24 Z" fill="#1d428a" />
+                <line x1="4" y1="-4" x2="4" y2="0" stroke="#3c2a1e" stroke-width="1.6" />
+                <g class="candle-flame-wrap">
+                  <path class="flame-outer" d="M4 -20 C9 -13, 9 -5, 4 -3 C-1 -5, -1 -13, 4 -20 Z" fill="#ff9f1c" />
+                  <path class="flame-inner" d="M4 -16 C7 -11, 7 -6, 4 -4 C1 -6, 1 -11, 4 -16 Z" fill="#fff9d6" />
+                </g>
+                <path class="smoke-wisp" d="M4 -4 Q0 -12 5 -21 Q8 -28 3 -34" fill="none" stroke="rgba(220,235,255,0.65)" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="cake-actions">
+          <button id="btn-blow-candles" class="btn-gold" type="button">
+            闭眼许愿 · 吹灭蜡烛 🎂
+          </button>
+          <button id="btn-mic-blow" class="btn-ghost" type="button">
+            🎤 对着麦克风吹气
+          </button>
+        </div>
+        <div id="wish-status" class="wish-status">也可轻点每一根蜡烛逐一吹灭</div>
+      </div>
+    </section>
+
+    <!-- 第三幕：星光祝福信 -->
+    <section id="act-letter" class="act" aria-label="生日祝福信">
+      <div id="letter-card" class="letter-card">
+        <div class="letter-motto">I CAN DO ALL THINGS · NIGHT NIGHT ✨</div>
+        <div class="letter-header">
+          <div id="letter-to" class="letter-to">致 陈麒安</div>
+          <div id="letter-jersey-pill" class="letter-jersey-pill">19TH · WARRIORS #30</div>
+        </div>
+        <div id="letter-body" class="letter-body"></div>
+        <div class="letter-footer">
+          <div class="letter-sign">
+            <div id="letter-from" class="letter-from">—— 祝你生日快乐的好友</div>
+            <div id="letter-date" class="letter-date">2026.12.25</div>
+          </div>
+        </div>
+        <div class="letter-actions">
+          <button id="btn-hide-letter" class="btn-ghost" type="button">
+            收起信件 · 欣赏烟花 ✨
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部互动控制栏 -->
+  <nav class="control-dock" aria-label="互动控制栏">
+    <button id="dock-fireworks" class="dock-btn" type="button">三分雨烟花 🏀</button>
+    <button id="dock-relight" class="dock-btn" type="button">重燃蜡烛 🕯️</button>
+    <button id="dock-letter" class="dock-btn" type="button">祝福信 ✉️</button>
+    <button id="dock-music" class="dock-btn" type="button">八音盒 🎵</button>
+    <button id="dock-customize" class="dock-btn" type="button">写给 TA ✏️</button>
+  </nav>
+
+  <!-- 定制祝福弹窗 -->
+  <div id="custom-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="modal-title" class="modal-title">定制专属 #30 生日祝福</h2>
+        <button id="btn-close-modal" class="modal-close" type="button" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="input-to">朋友昵称</label>
+          <input id="input-to" type="text" maxlength="24" placeholder="例如：阿泽 / 小陈" />
+        </div>
+        <div class="form-field">
+          <label for="input-from">你的落款</label>
+          <input id="input-from" type="text" maxlength="24" placeholder="例如：永远挺你的兄弟" />
+        </div>
+        <div class="form-field">
+          <label for="input-age">岁数（数字蜡烛）</label>
+          <input id="input-age" type="text" maxlength="4" placeholder="例如：19" />
+        </div>
+        <div class="form-field">
+          <label for="input-date">生日日期</label>
+          <input id="input-date" type="text" maxlength="24" placeholder="例如：2026.12.25" />
+        </div>
+        <div class="form-field full">
+          <label for="input-subtitle">蛋糕副标题</label>
+          <input id="input-subtitle" type="text" maxlength="60" placeholder="一句短祝福" />
+        </div>
+        <div class="form-field full">
+          <label for="input-letter">祝福正文（每段换行）</label>
+          <textarea id="input-letter" placeholder="写下你想对 TA 说的话..."></textarea>
+        </div>
+      </div>
+      <p class="modal-note">
+        提示：点「下载定制版 HTML」会直接生成带朋友昵称的离线单文件，微信或邮箱发给对方即可双击打开，无需联网。
+      </p>
+      <div class="modal-actions">
+        <button id="btn-apply-preview" class="btn-ghost" type="button">应用预览</button>
+        <button id="btn-download-html" class="btn-gold" type="button">下载定制版 HTML</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+
+  // 在修改任何 DOM 之前捕获干净初始 HTML 模板快照
+  const CLEAN_TEMPLATE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+  /* __BIRTHDAY_CONFIG_START__ */
+  const DEFAULT_CONFIG = {
+    to: "陈麒安",
+    from: "祝你生日快乐的好友",
+    age: "19",
+    date: "2026.12.25",
+    subtitle: "麒安，19岁风华正茂！像库里一样百步穿杨，人生处处是绝杀！",
+    letter: [
+      "麒安，见字如晤，祝你 19 岁生日快乐！",
+      "十九岁正是意气风发、无畏出手的年纪。愿你像库里站在三分线外一样，永远自信从容、眼里有光；哪怕迎着逆风，也能投出划破夜空的完美弧线。",
+      "愿你新的一岁如名字般平安顺遂、志在青云，好运连连，三分雨不停，烦心事统统 'Night Night'；保持热爱，奔赴下一场山海，永远做自己人生的 FMVP！"
+    ]
+  };
+  /* __BIRTHDAY_CONFIG_END__ */
+
+  function cloneConfig(cfg) {
+    return {
+      to: String(cfg.to || "陈麒安"),
+      from: String(cfg.from || "你的好友"),
+      age: String(cfg.age || "19"),
+      date: String(cfg.date || "2026.12.25"),
+      subtitle: String(cfg.subtitle || ""),
+      letter: Array.isArray(cfg.letter) ? cfg.letter.map(String) : [String(cfg.letter || "")]
+    };
+  }
+
+  function loadInitialConfig() {
+    const cfg = cloneConfig(DEFAULT_CONFIG);
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("to") && params.get("to").trim()) cfg.to = params.get("to").trim();
+      if (params.has("from") && params.get("from").trim()) cfg.from = params.get("from").trim();
+      if (params.has("age") && params.get("age").trim()) cfg.age = params.get("age").trim();
+      if (params.has("date") && params.get("date").trim()) cfg.date = params.get("date").trim();
+      if (params.has("subtitle") && params.get("subtitle").trim()) cfg.subtitle = params.get("subtitle").trim();
+      if (params.has("msg") && params.get("msg").trim()) {
+        cfg.letter = params.get("msg").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      }
+    } catch (_) {
+      // 忽略异常 query 参数
+    }
+    return cfg;
+  }
+
+  let currentConfig = loadInitialConfig();
+
+  // ================= DOM 引用 =================
+  const canvas = document.getElementById("sky-canvas");
+  const ctx = canvas.getContext("2d");
+
+  const actInvite = document.getElementById("act-invite");
+  const actCake = document.getElementById("act-cake");
+  const actLetter = document.getElementById("act-letter");
+  const inviteCard = document.getElementById("invite-card");
+  const skyHint = document.getElementById("sky-hint");
+
+  const editionTagEl = document.getElementById("edition-tag");
+  const inviteToEl = document.getElementById("invite-to");
+  const inviteDateEl = document.getElementById("invite-date");
+  const inviteHintEl = document.getElementById("invite-hint");
+  const mvpBadgeEl = document.getElementById("mvp-badge");
+  const heroRecipientEl = document.getElementById("hero-recipient");
+  const heroSubtitleEl = document.getElementById("hero-subtitle");
+  const letterToEl = document.getElementById("letter-to");
+  const letterJerseyPillEl = document.getElementById("letter-jersey-pill");
+  const letterBodyEl = document.getElementById("letter-body");
+  const letterFromEl = document.getElementById("letter-from");
+  const letterDateEl = document.getElementById("letter-date");
+
+  const candleDigit1El = document.getElementById("candle-digit-1");
+  const candleDigit1TextEl = document.getElementById("candle-digit-1-text");
+  const candleDigit2El = document.getElementById("candle-digit-2");
+  const candleDigit2TextEl = document.getElementById("candle-digit-2-text");
+
+  const btnOpenInvite = document.getElementById("btn-open-invite");
+  const btnBlowCandles = document.getElementById("btn-blow-candles");
+  const btnMicBlow = document.getElementById("btn-mic-blow");
+  const wishStatusEl = document.getElementById("wish-status");
+  const btnHideLetter = document.getElementById("btn-hide-letter");
+
+  const dockFireworks = document.getElementById("dock-fireworks");
+  const dockRelight = document.getElementById("dock-relight");
+  const dockLetter = document.getElementById("dock-letter");
+  const dockMusic = document.getElementById("dock-music");
+  const dockCustomize = document.getElementById("dock-customize");
+
+  const modalEl = document.getElementById("custom-modal");
+  const btnCloseModal = document.getElementById("btn-close-modal");
+  const btnApplyPreview = document.getElementById("btn-apply-preview");
+  const btnDownloadHtml = document.getElementById("btn-download-html");
+  const inputTo = document.getElementById("input-to");
+  const inputFrom = document.getElementById("input-from");
+  const inputAge = document.getElementById("input-age");
+  const inputDate = document.getElementById("input-date");
+  const inputSubtitle = document.getElementById("input-subtitle");
+  const inputLetter = document.getElementById("input-letter");
+
+  const candleEls = Array.from(document.querySelectorAll(".candle-group"));
+
+  function formatAgeOrdinal(ageStr) {
+    const clean = String(ageStr || "").replace(/\D/g, "");
+    if (!clean) return "";
+    const n = parseInt(clean, 10);
+    const mod100 = n % 100;
+    let suffix = "TH";
+    if (mod100 < 11 || mod100 > 13) {
+      if (n % 10 === 1) suffix = "ST";
+      else if (n % 10 === 2) suffix = "ND";
+      else if (n % 10 === 3) suffix = "RD";
+    }
+    return `${n}${suffix}`;
+  }
+
+  // ================= 文案渲染 =================
+  function applyConfigToDOM(cfg) {
+    const toLabel = cfg.to.startsWith("致") ? cfg.to : `致 ${cfg.to}`;
+    const ageClean = String(cfg.age || "").trim();
+    const ageOrdUpper = formatAgeOrdinal(ageClean);
+    const ageOrdLower = ageOrdUpper ? ageOrdUpper.toLowerCase() : "";
+
+    editionTagEl.textContent = ageOrdUpper
+      ? `GOLDEN STATE · ${ageOrdUpper} BIRTHDAY · #30`
+      : "GOLDEN STATE · BIRTHDAY EDITION · #30";
+    inviteToEl.textContent = toLabel;
+    inviteDateEl.textContent = ageClean ? `${cfg.date} · ${ageClean} 岁生日快乐` : cfg.date;
+    inviteHintEl.innerHTML = ageClean
+      ? `金州海湾的星光与烟花已为你就位，<br />祝你 ${ageClean} 岁生日快乐，拆开这份属于你的 #30 限定惊喜吧。`
+      : "金州海湾的星光与烟花已为你就位，<br />拆开这份属于你的 #30 号生日限定惊喜吧。";
+
+    mvpBadgeEl.textContent = ageOrdUpper
+      ? `HAPPY ${ageOrdUpper} · MVP #30 · WARRIORS NIGHT`
+      : "MVP · #30 · WARRIORS NIGHT";
+    heroRecipientEl.textContent = toLabel;
+    heroSubtitleEl.textContent = cfg.subtitle;
+    letterToEl.textContent = toLabel;
+    letterJerseyPillEl.textContent = ageOrdUpper ? `${ageOrdUpper} · WARRIORS #30` : "WARRIORS #30";
+    letterFromEl.textContent = cfg.from.startsWith("—") ? cfg.from : `—— ${cfg.from}`;
+    letterDateEl.textContent = cfg.date;
+
+    // 同步蛋糕上的数字蜡烛
+    const digits = ageClean.replace(/\D/g, "");
+    if (digits.length === 2) {
+      candleDigit1TextEl.textContent = digits[0];
+      candleDigit2TextEl.textContent = digits[1];
+      candleDigit1TextEl.setAttribute("font-size", "38");
+      candleDigit2TextEl.setAttribute("font-size", "38");
+    } else if (digits.length === 1) {
+      candleDigit1TextEl.textContent = digits[0];
+      candleDigit2TextEl.textContent = "★";
+      candleDigit1TextEl.setAttribute("font-size", "38");
+      candleDigit2TextEl.setAttribute("font-size", "32");
+    } else if (digits.length >= 3) {
+      candleDigit1TextEl.textContent = digits.slice(0, 2);
+      candleDigit2TextEl.textContent = digits.slice(2, 4);
+      candleDigit1TextEl.setAttribute("font-size", "26");
+      candleDigit2TextEl.setAttribute("font-size", "26");
+    } else {
+      candleDigit1TextEl.textContent = "1";
+      candleDigit2TextEl.textContent = "9";
+      candleDigit1TextEl.setAttribute("font-size", "38");
+      candleDigit2TextEl.setAttribute("font-size", "38");
+    }
+
+    letterBodyEl.innerHTML = "";
+    cfg.letter.forEach((line, idx) => {
+      const p = document.createElement("p");
+      p.className = "letter-para";
+      p.style.animationDelay = `${idx * 0.24}s`;
+      p.textContent = line;
+      letterBodyEl.appendChild(p);
+    });
+
+    document.title = ageOrdLower
+      ? `Happy ${ageOrdLower} Birthday ${cfg.to} · #30 暖金星夜祝福`
+      : `Happy Birthday ${cfg.to} · #30 暖金星夜祝福`;
+  }
+
+  applyConfigToDOM(currentConfig);
+
+  // ================= 幕切换逻辑 =================
+  let currentAct = "invite";
+  let letterRevealed = false;
+
+  function showAct(name) {
+    currentAct = name;
+    actInvite.classList.toggle("active", name === "invite");
+    actCake.classList.toggle("active", name === "cake");
+    actLetter.classList.toggle("active", name === "letter");
+    skyHint.classList.toggle("visible", name === "sky");
+    dockLetter.classList.toggle("is-active", name === "letter");
+  }
+
+  // ================= Web Audio 八音盒《祝你生日快乐》 =================
+  const MusicBox = (() => {
+    let audioCtx = null;
+    let masterGain = null;
+    let isPlaying = false;
+    let schedulerTimer = null;
+    let noteIndex = 0;
+
+    // 音符频率表 (C大调/G大调柔和八音盒音域)
+    const FREQ = {
+      G4: 392.00,
+      A4: 440.00,
+      B4: 493.88,
+      C5: 523.25,
+      D5: 587.33,
+      E5: 659.25,
+      F5: 698.46,
+      G5: 783.99,
+      // 低音柔和伴奏
+      C3: 130.81,
+      G3: 196.00,
+      F3: 174.61,
+      E3: 164.81,
+      D3: 146.83
+    };
+
+    // 标准四句《祝你生日快乐》: [音符, 拍数(ms), 低音伴奏(可选)]
+    const BEAT = 420;
+    const MELODY = [
+      ["G4", 0.75, "C3"], ["G4", 0.25, null], ["A4", 1.0, "G3"], ["G4", 1.0, null], ["C5", 1.0, "E3"], ["B4", 2.0, "G3"],
+      ["G4", 0.75, "G3"], ["G4", 0.25, null], ["A4", 1.0, "D3"], ["G4", 1.0, null], ["D5", 1.0, "G3"], ["C5", 2.0, "C3"],
+      ["G4", 0.75, "C3"], ["G4", 0.25, null], ["G5", 1.0, "E3"], ["E5", 1.0, "G3"], ["C5", 1.0, "F3"], ["B4", 1.0, "D3"], ["A4", 2.0, "F3"],
+      ["F5", 0.75, "F3"], ["F5", 0.25, null], ["E5", 1.0, "C3"], ["C5", 1.0, "G3"], ["D5", 1.0, "G3"], ["C5", 2.5, "C3"],
+      [null, 1.4, null] // 乐句呼吸停顿
+    ];
+
+    function ensureContext() {
+      if (!audioCtx) {
+        const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextCls) return null;
+        audioCtx = new AudioContextCls();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.26;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, durationSec, volume = 0.22, isBass = false) {
+      if (!audioCtx || !masterGain || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const harm = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      harm.type = "triangle";
+      harm.frequency.setValueAtTime(freq * 2, now);
+
+      const harmGain = audioCtx.createGain();
+      harmGain.gain.value = isBass ? 0.06 : 0.12;
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(volume, now + 0.018);
+      env.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(durationSec, 0.35));
+
+      osc.connect(env);
+      harm.connect(harmGain);
+      harmGain.connect(env);
+      env.connect(masterGain);
+
+      osc.start(now);
+      harm.start(now);
+      const stopTime = now + Math.max(durationSec, 0.38) + 0.05;
+      osc.stop(stopTime);
+      harm.stop(stopTime);
+    }
+
+    function step() {
+      if (!isPlaying) return;
+      const [note, beats, bass] = MELODY[noteIndex];
+      const durMs = beats * BEAT;
+      if (note && FREQ[note]) {
+        playTone(FREQ[note], (durMs / 1000) * 1.35, 0.24, false);
+      }
+      if (bass && FREQ[bass]) {
+        playTone(FREQ[bass], (durMs / 1000) * 1.6, 0.12, true);
+      }
+      noteIndex = (noteIndex + 1) % MELODY.length;
+      schedulerTimer = window.setTimeout(step, durMs);
+    }
+
+    function start() {
+      if (isPlaying) return;
+      const ctxRef = ensureContext();
+      if (!ctxRef) return;
+      isPlaying = true;
+      if (masterGain) {
+        masterGain.gain.cancelScheduledValues(ctxRef.currentTime);
+        masterGain.gain.setValueAtTime(0.26, ctxRef.currentTime);
+      }
+      noteIndex = 0;
+      clearTimeout(schedulerTimer);
+      step();
+      updateMusicButton();
+    }
+
+    function stop() {
+      isPlaying = false;
+      clearTimeout(schedulerTimer);
+      schedulerTimer = null;
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.15);
+      }
+      updateMusicButton();
+    }
+
+    function toggle() {
+      if (isPlaying) stop();
+      else start();
+    }
+
+    function updateMusicButton() {
+      dockMusic.classList.toggle("is-active", isPlaying);
+      dockMusic.textContent = isPlaying ? "八音盒: 开 🎵" : "八音盒: 关 🔇";
+    }
+
+    updateMusicButton();
+
+    return { start, stop, toggle, isRunning: () => isPlaying };
+  })();
+
+  // ================= Canvas 星空与勇士蓝金烟花系统 =================
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  const MAX_PARTICLES = 1050;
+
+  const WARRIORS_PALETTE = [
+    "#ffc72c", // 勇士金
+    "#ffe58f", // 香槟金
+    "#fffdf5", // 月光白
+    "#3b82f6", // 皇家电光蓝
+    "#60a5fa", // 晴空蓝
+    "#ffb347"  // 暖琥珀
+  ];
+
+  const stars = [];
+  const shootingStars = [];
+  const rockets = [];
+  const particles = [];
+  const floatingTexts = [];
+
+  // 离屏 Canvas 采样数字点阵（支持 "30" 与年龄如 "19"）
+  const textOffsetsCache = new Map();
+  function getTextOffsets(text) {
+    const key = String(text || "30").slice(0, 4);
+    if (textOffsetsCache.has(key)) return textOffsetsCache.get(key);
+    const off = document.createElement("canvas");
+    off.width = 160;
+    off.height = 96;
+    const octx = off.getContext("2d");
+    octx.fillStyle = "#ffffff";
+    const fontSize = key.length <= 2 ? 72 : 52;
+    octx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, Arial, sans-serif`;
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillText(key, 80, 50);
+    const data = octx.getImageData(0, 0, off.width, off.height).data;
+    const pts = [];
+    for (let y = 0; y < off.height; y += 4) {
+      for (let x = 0; x < off.width; x += 4) {
+        if (data[(y * off.width + x) * 4 + 3] > 140) {
+          pts.push({ dx: x - 80, dy: y - 50 });
+        }
+      }
+    }
+    textOffsetsCache.set(key, pts);
+    return pts;
+  }
+
+  function resizeCanvas() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initStars();
+  }
+
+  function initStars() {
+    stars.length = 0;
+    const count = Math.min(180, Math.max(80, Math.floor((width * height) / 9500)));
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * width,
+        y: Math.random() * height * 0.85,
+        r: Math.random() * 1.5 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.03,
+        tint: Math.random() < 0.28 ? "#ffe58f" : "#dbeafe"
+      });
+    }
+  }
+
+  function spawnShootingStar() {
+    shootingStars.push({
+      x: Math.random() * width * 0.8 + width * 0.1,
+      y: Math.random() * height * 0.3,
+      vx: (Math.random() < 0.5 ? -1 : 1) * (5 + Math.random() * 4),
+      vy: 2.5 + Math.random() * 2.5,
+      len: 70 + Math.random() * 55,
+      alpha: 1
+    });
+  }
+
+  function addFloatingText(x, y, text) {
+    floatingTexts.push({
+      x,
+      y,
+      text,
+      vy: -0.65,
+      alpha: 1,
+      life: 0,
+      maxLife: 92
+    });
+  }
+
+  function pushParticle(p) {
+    if (particles.length >= MAX_PARTICLES) {
+      particles.shift();
+    }
+    particles.push(p);
+  }
+
+  function explodeFirework(x, y, style, caption) {
+    const baseColor = WARRIORS_PALETTE[Math.floor(Math.random() * WARRIORS_PALETTE.length)];
+    const secondColor = Math.random() < 0.65 ? "#ffc72c" : "#60a5fa";
+
+    if (style === "30" || style === "age") {
+      const label = style === "age" ? (String(currentConfig.age || "19").trim() || "19") : "30";
+      const pts = getTextOffsets(label);
+      const scale = width < 520 ? 1.25 : 1.75;
+      pts.forEach((pt) => {
+        pushParticle({
+          x: x + pt.dx * scale,
+          y: y + pt.dy * scale,
+          vx: (Math.random() - 0.5) * 0.35 + pt.dx * 0.012,
+          vy: (Math.random() - 0.5) * 0.35 + pt.dy * 0.012,
+          color: Math.random() < 0.8 ? "#ffc72c" : "#fffdf5",
+          size: 2.2,
+          alpha: 1,
+          decay: 0.0085 + Math.random() * 0.004,
+          gravity: 0.018,
+          drag: 0.985,
+          twinkle: true,
+          trail: []
+        });
+      });
+      if (caption) addFloatingText(x, y - 72, caption);
+      return;
+    }
+
+    if (style === "heart") {
+      const total = 84;
+      const scale = width < 520 ? 0.16 : 0.22;
+      for (let i = 0; i < total; i++) {
+        const t = (Math.PI * 2 * i) / total;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        pushParticle({
+          x,
+          y,
+          vx: hx * scale + (Math.random() - 0.5) * 0.25,
+          vy: hy * scale + (Math.random() - 0.5) * 0.25,
+          color: i % 3 === 0 ? "#ffe58f" : "#ffc72c",
+          size: 2.1,
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.005,
+          gravity: 0.028,
+          drag: 0.972,
+          twinkle: true,
+          trail: []
+        });
+      }
+      if (caption) addFloatingText(x, y - 55, caption);
+      return;
+    }
+
+    if (style === "ring") {
+      const outerCount = 62;
+      const innerCount = 34;
+      for (let i = 0; i < outerCount; i++) {
+        const angle = (Math.PI * 2 * i) / outerCount;
+        const spd = 4.4 + Math.random() * 0.4;
+        pushParticle({
+          x, y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd,
+          color: "#ffc72c",
+          size: 2.2,
+          alpha: 1,
+          decay: 0.013,
+          gravity: 0.045,
+          drag: 0.968,
+          twinkle: true,
+          trail: []
+        });
+      }
+      for (let i = 0; i < innerCount; i++) {
+        const angle = (Math.PI * 2 * i) / innerCount;
+        const spd = 2.4 + Math.random() * 0.3;
+        pushParticle({
+          x, y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd,
+          color: "#60a5fa",
+          size: 2.0,
+          alpha: 1,
+          decay: 0.014,
+          gravity: 0.042,
+          drag: 0.968,
+          twinkle: false,
+          trail: []
+        });
+      }
+      if (caption) addFloatingText(x, y - 55, caption);
+      return;
+    }
+
+    if (style === "willow") {
+      const count = 76;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const spd = 1.6 + Math.random() * 4.2;
+        pushParticle({
+          x, y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd - 0.6,
+          color: Math.random() < 0.72 ? "#ffe58f" : "#ffc72c",
+          size: 2.0,
+          alpha: 1,
+          decay: 0.0085 + Math.random() * 0.004,
+          gravity: 0.068,
+          drag: 0.962,
+          twinkle: true,
+          trail: []
+        });
+      }
+      if (caption) addFloatingText(x, y - 50, caption);
+      return;
+    }
+
+    // 默认菊花散射
+    const count = 70;
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const spd = 1.5 + Math.random() * 4.6;
+      pushParticle({
+        x, y,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd,
+        color: i % 2 === 0 ? baseColor : secondColor,
+        size: 1.8 + Math.random() * 1.1,
+        alpha: 1,
+        decay: 0.012 + Math.random() * 0.007,
+        gravity: 0.052,
+        drag: 0.968,
+        twinkle: Math.random() < 0.5,
+        trail: []
+      });
+    }
+    if (caption) addFloatingText(x, y - 48, caption);
+  }
+
+  function launchFirework(targetX, targetY, options = {}) {
+    const tx = typeof targetX === "number" ? targetX : width * (0.18 + Math.random() * 0.64);
+    const ty = typeof targetY === "number" ? targetY : height * (0.15 + Math.random() * 0.34);
+    const styles = ["chrysanthemum", "ring", "heart", "willow"];
+    const style = options.style || styles[Math.floor(Math.random() * styles.length)];
+    const startX = typeof options.startX === "number"
+      ? options.startX
+      : (options.parabolic ? (tx < width * 0.5 ? width * 0.85 : width * 0.15) : tx + (Math.random() - 0.5) * 80);
+    const startY = height - 28;
+    const frames = options.parabolic ? 48 : 34;
+    const gravity = options.parabolic ? 0.24 : 0.08;
+    const vx = (tx - startX) / frames;
+    const vy = (ty - startY - 0.5 * gravity * frames * frames) / frames;
+
+    rockets.push({
+      x: startX,
+      y: startY,
+      vx,
+      vy,
+      gravity,
+      framesLeft: frames,
+      style,
+      caption: options.caption || "",
+      color: options.color || ((style === "30" || style === "age") ? "#ffc72c" : WARRIORS_PALETTE[Math.floor(Math.random() * WARRIORS_PALETTE.length)]),
+      trail: []
+    });
+  }
+
+  function launchThreePointBarrage() {
+    const captions = ["SPLASH! +3", "BANG! 🔥", "NIGHT NIGHT ✨"];
+    const xs = [width * 0.24, width * 0.5, width * 0.76];
+    const ys = [height * 0.26, height * 0.20, height * 0.27];
+    const styles = ["age", "30", "willow"];
+    xs.forEach((tx, idx) => {
+      window.setTimeout(() => {
+        launchFirework(tx, ys[idx], {
+          parabolic: true,
+          style: styles[idx],
+          caption: captions[idx],
+          startX: idx === 1 ? width * 0.14 : (idx === 0 ? width * 0.82 : width * 0.18)
+        });
+      }, idx * 280);
+    });
+  }
+
+  function animateSky() {
+    ctx.clearRect(0, 0, width, height);
+
+    // 星空闪烁
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      s.phase += s.speed;
+      const alpha = 0.28 + 0.62 * (0.5 + 0.5 * Math.sin(s.phase));
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = s.tint;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // 偶发流星
+    if (Math.random() < 0.0055 && shootingStars.length < 2) {
+      spawnShootingStar();
+    }
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const st = shootingStars[i];
+      st.x += st.vx;
+      st.y += st.vy;
+      st.alpha -= 0.018;
+      if (st.alpha <= 0) {
+        shootingStars.splice(i, 1);
+        continue;
+      }
+      const norm = Math.hypot(st.vx, st.vy) || 1;
+      const tailX = st.x - (st.vx / norm) * st.len;
+      const tailY = st.y - (st.vy / norm) * st.len;
+      const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+      grad.addColorStop(0, `rgba(255, 229, 143, ${st.alpha})`);
+      grad.addColorStop(1, "rgba(255, 199, 44, 0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(st.x, st.y);
+      ctx.lineTo(tailX, tailY);
+      ctx.stroke();
+    }
+
+    // 上升火箭曳光
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.trail.push({ x: r.x, y: r.y });
+      if (r.trail.length > 10) r.trail.shift();
+
+      r.x += r.vx;
+      r.y += r.vy;
+      r.vy += r.gravity;
+      r.framesLeft -= 1;
+
+      for (let t = 0; t < r.trail.length; t++) {
+        const pt = r.trail[t];
+        ctx.globalAlpha = ((t + 1) / r.trail.length) * 0.7;
+        ctx.fillStyle = r.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#fffdf5";
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (r.framesLeft <= 0) {
+        explodeFirework(r.x, r.y, r.style, r.caption);
+        rockets.splice(i, 1);
+      }
+    }
+
+    // 烟花炸裂粒子
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.trail.push({ x: p.x, y: p.y });
+      if (p.trail.length > 4) p.trail.shift();
+
+      p.vx *= p.drag;
+      p.vy *= p.drag;
+      p.vy += p.gravity;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= p.decay;
+
+      if (p.alpha <= 0.02) {
+        particles.splice(i, 1);
+        continue;
+      }
+
+      const flicker = p.twinkle ? (0.65 + Math.random() * 0.35) : 1;
+      ctx.globalAlpha = Math.max(0, p.alpha * flicker);
+
+      if (p.trail.length > 1) {
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size * 0.75;
+        ctx.beginPath();
+        ctx.moveTo(p.trail[0].x, p.trail[0].y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // 漂浮彩蛋文字（SPLASH! +3 / BANG! / NIGHT NIGHT）
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const ft = floatingTexts[i];
+      ft.life += 1;
+      ft.y += ft.vy;
+      const progress = ft.life / ft.maxLife;
+      const alpha = progress < 0.2 ? progress / 0.2 : Math.max(0, 1 - (progress - 0.2) / 0.8);
+      if (ft.life >= ft.maxLife) {
+        floatingTexts.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = "800 18px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.shadowColor = "rgba(255, 199, 44, 0.85)";
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = "#ffe58f";
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    }
+
+    requestAnimationFrame(animateSky);
+  }
+
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  requestAnimationFrame(animateSky);
+
+  // 点击背景放烟花
+  canvas.addEventListener("pointerdown", (e) => {
+    const styles = ["chrysanthemum", "ring", "heart", "willow"];
+    const r = Math.random();
+    const picked = r < 0.16 ? "age" : (r < 0.30 ? "30" : styles[Math.floor(Math.random() * styles.length)]);
+    launchFirework(e.clientX, Math.min(e.clientY, height * 0.62), {
+      style: picked,
+      parabolic: Math.random() < 0.45
+    });
+  });
+
+  // 轻柔背景礼花巡航
+  window.setInterval(() => {
+    if (document.hidden) return;
+    if (rockets.length < 2 && particles.length < 480) {
+      const r = Math.random();
+      launchFirework(undefined, undefined, {
+        style: r < 0.16 ? "age" : (r < 0.30 ? "30" : undefined),
+        parabolic: Math.random() < 0.4
+      });
+    }
+  }, 3400);
+
+  // ================= 蜡烛与吹灭交互 =================
+  let blownCount = 0;
+  let celebrationTriggered = false;
+  let micStream = null;
+  let micAudioCtx = null;
+  let micRaf = null;
+
+  function stopMicMonitor() {
+    if (micRaf) {
+      cancelAnimationFrame(micRaf);
+      micRaf = null;
+    }
+    if (micStream) {
+      micStream.getTracks().forEach(t => t.stop());
+      micStream = null;
+    }
+    if (micAudioCtx) {
+      micAudioCtx.close().catch(() => {});
+      micAudioCtx = null;
+    }
+    btnMicBlow.textContent = "🎤 对着麦克风吹气";
+  }
+
+  function extinguishCandle(el) {
+    if (!el || el.classList.contains("blown")) return;
+    el.classList.add("blown");
+    blownCount += 1;
+
+    if (blownCount >= candleEls.length && !celebrationTriggered) {
+      celebrationTriggered = true;
+      stopMicMonitor();
+      const ageLabel = String(currentConfig.age || "19").trim() || "19";
+      wishStatusEl.textContent = `✨ 愿望已送达星海！${ageLabel}岁 × #30 庆典烟花为你点亮！`;
+
+      launchFirework(width * 0.5, height * 0.24, {
+        parabolic: true,
+        startX: width * 0.14,
+        style: "age",
+        caption: `${currentConfig.to} ${ageLabel}岁生日快乐 ✨`
+      });
+      window.setTimeout(() => {
+        launchThreePointBarrage();
+      }, 320);
+
+      window.setTimeout(() => {
+        letterRevealed = true;
+        applyConfigToDOM(currentConfig);
+        showAct("letter");
+      }, 1250);
+    } else if (blownCount < candleEls.length) {
+      wishStatusEl.textContent = `已吹灭 ${blownCount} / ${candleEls.length} 根蜡烛，继续许愿吧 ✨`;
+    }
+  }
+
+  function blowAllCandles() {
+    const remaining = candleEls.filter(el => !el.classList.contains("blown"));
+    if (remaining.length === 0) return;
+    remaining.forEach((el, idx) => {
+      window.setTimeout(() => extinguishCandle(el), idx * 85);
+    });
+  }
+
+  function relightAllCandles() {
+    stopMicMonitor();
+    blownCount = 0;
+    celebrationTriggered = false;
+    candleEls.forEach(el => el.classList.remove("blown"));
+    wishStatusEl.textContent = "也可轻点每一根蜡烛逐一吹灭";
+    showAct("cake");
+  }
+
+  candleEls.forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      extinguishCandle(el);
+    });
+  });
+
+  btnBlowCandles.addEventListener("click", blowAllCandles);
+
+  btnMicBlow.addEventListener("click", async () => {
+    if (micStream) {
+      stopMicMonitor();
+      wishStatusEl.textContent = "已关闭麦克风监听，可直接点击按钮吹灭蜡烛";
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      wishStatusEl.textContent = "当前环境不支持麦克风监听，请直接点「闭眼许愿 · 吹灭蜡烛」";
+      return;
+    }
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+      micAudioCtx = new AudioContextCls();
+      const source = micAudioCtx.createMediaStreamSource(micStream);
+      const analyser = micAudioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      source.connect(analyser);
+
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+      btnMicBlow.textContent = "🎤 正在聆听吹气...";
+      wishStatusEl.textContent = "对着麦克风轻轻吹一口气吧 🌬️";
+
+      let highFrames = 0;
+      const detect = () => {
+        if (!micStream) return;
+        analyser.getByteFrequencyData(dataArray);
+        let sum = 0;
+        for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+        const avg = sum / dataArray.length;
+        if (avg > 42) {
+          highFrames += 1;
+          if (highFrames >= 4) {
+            blowAllCandles();
+            return;
+          }
+        } else {
+          highFrames = Math.max(0, highFrames - 1);
+        }
+        micRaf = requestAnimationFrame(detect);
+      };
+      detect();
+    } catch (_) {
+      stopMicMonitor();
+      wishStatusEl.textContent = "未获取到麦克风权限，可直接点「闭眼许愿 · 吹灭蜡烛」🎂";
+    }
+  });
+
+  // ================= 第一幕拆封与底部控制栏 =================
+  btnOpenInvite.addEventListener("click", () => {
+    inviteCard.classList.add("opening");
+    MusicBox.start();
+    const ageOrd = formatAgeOrdinal(currentConfig.age) || "19TH";
+    launchFirework(width * 0.5, height * 0.25, {
+      parabolic: true,
+      startX: width * 0.16,
+      style: "age",
+      caption: `HAPPY ${ageOrd} · ${currentConfig.to} ✨`
+    });
+    window.setTimeout(() => {
+      launchFirework(width * 0.28, height * 0.28, { style: "30", caption: "SPLASH! +3" });
+      launchFirework(width * 0.72, height * 0.26, { style: "willow" });
+    }, 280);
+
+    window.setTimeout(() => {
+      showAct("cake");
+      inviteCard.classList.remove("opening");
+    }, 520);
+  });
+
+  btnHideLetter.addEventListener("click", () => {
+    showAct("sky");
+  });
+
+  dockFireworks.addEventListener("click", () => {
+    launchThreePointBarrage();
+  });
+
+  dockRelight.addEventListener("click", () => {
+    relightAllCandles();
+  });
+
+  dockLetter.addEventListener("click", () => {
+    if (currentAct === "letter") {
+      showAct("sky");
+    } else {
+      letterRevealed = true;
+      applyConfigToDOM(currentConfig);
+      showAct("letter");
+    }
+  });
+
+  dockMusic.addEventListener("click", () => {
+    MusicBox.toggle();
+  });
+
+  // ================= 定制弹窗与安全导出单文件 HTML =================
+  function openCustomizeModal() {
+    inputTo.value = currentConfig.to;
+    inputFrom.value = currentConfig.from;
+    inputAge.value = currentConfig.age;
+    inputDate.value = currentConfig.date;
+    inputSubtitle.value = currentConfig.subtitle;
+    inputLetter.value = currentConfig.letter.join("\n");
+    modalEl.classList.add("open");
+  }
+
+  function closeCustomizeModal() {
+    modalEl.classList.remove("open");
+  }
+
+  function readModalConfig() {
+    const lines = inputLetter.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    return cloneConfig({
+      to: inputTo.value.trim() || "陈麒安",
+      from: inputFrom.value.trim() || "祝你生日快乐的好友",
+      age: inputAge.value.trim() || "19",
+      date: inputDate.value.trim() || "2026.12.25",
+      subtitle: inputSubtitle.value.trim() || "麒安，19岁风华正茂！像库里一样百步穿杨，人生处处是绝杀！",
+      letter: lines.length ? lines : ["祝你生日快乐，岁岁常欢愉！"]
+    });
+  }
+
+  function buildCustomHtml(cfg) {
+    // 拼接标记字面量，避免匹配到本函数体内的字符串
+    const startMarker = "/* __BIRTHDAY_" + "CONFIG_START__ */";
+    const endMarker = "/* __BIRTHDAY_" + "CONFIG_END__ */";
+    const startIdx = CLEAN_TEMPLATE.indexOf(startMarker);
+    const endIdx = CLEAN_TEMPLATE.indexOf(endMarker);
+    if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
+      throw new Error("模板配置标记未找到");
+    }
+    const safeJson = JSON.stringify(cfg, null, 2).replace(/</g, "\\u003c");
+    const replacement = `${startMarker}\n  const DEFAULT_CONFIG = ${safeJson};\n  `;
+    return CLEAN_TEMPLATE.slice(0, startIdx) + replacement + CLEAN_TEMPLATE.slice(endIdx);
+  }
+
+  // 暴露供校验使用的只读构建引用（不影响页面逻辑）
+  window.__buildCustomHtml = buildCustomHtml;
+
+  dockCustomize.addEventListener("click", openCustomizeModal);
+  btnCloseModal.addEventListener("click", closeCustomizeModal);
+  modalEl.addEventListener("click", (e) => {
+    if (e.target === modalEl) closeCustomizeModal();
+  });
+
+  btnApplyPreview.addEventListener("click", () => {
+    currentConfig = readModalConfig();
+    applyConfigToDOM(currentConfig);
+    closeCustomizeModal();
+    launchFirework(width * 0.5, height * 0.25, { style: "30", caption: "SAVED ✨" });
+  });
+
+  btnDownloadHtml.addEventListener("click", () => {
+    currentConfig = readModalConfig();
+    applyConfigToDOM(currentConfig);
+    const htmlContent = buildCustomHtml(currentConfig);
+    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const safeName = (currentConfig.to || "friend").replace(/[\\/:*?"<>|\s]+/g, "-");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `happy-birthday-${safeName}.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    closeCustomizeModal();
+  });
+})();
+</script>
+</body>
+</html>
